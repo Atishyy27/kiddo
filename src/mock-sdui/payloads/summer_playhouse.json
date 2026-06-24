@@ -1,0 +1,849 @@
+{
+  "metadata": {
+    "pageId": "home_01",
+    "version": "1.0.0",
+    "generatedAt": "2026-06-24T22:38:27.307Z"
+  },
+  "theme": {
+    "primary": "#EF476F",
+    "secondary": "#FFD166",
+    "background": "#FFFDF9",
+    "text": "#343A40"
+  },
+  "campaign": {
+    "id": "summer_playhouse",
+    "name": "Summer Playhouse",
+    "overlay": null,
+    "animation_url": null
+  },
+  "components": [
+    {
+      "id": "banner_1",
+      "type": "BANNER_HERO",
+      "imageUrl": "https://images.unsplash.com/photo-1519046904884-53103b34b206",
+      "title": "Summer Playhouse Offer 1",
+      "subtitle": "Grab it before it is gone!",
+      "action": {
+        "type": "DEEP_LINK",
+        "payload": {
+          "url": "app://campaign/1"
+        }
+      }
+    },
+    {
+      "id": "banner_2",
+      "type": "BANNER_HERO",
+      "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+      "title": "Summer Playhouse Offer 2",
+      "subtitle": "Grab it before it is gone!",
+      "action": {
+        "type": "DEEP_LINK",
+        "payload": {
+          "url": "app://campaign/2"
+        }
+      }
+    },
+    {
+      "id": "banner_3",
+      "type": "BANNER_HERO",
+      "imageUrl": "https://images.unsplash.com/photo-1519046904884-53103b34b206",
+      "title": "Summer Playhouse Offer 3",
+      "subtitle": "Grab it before it is gone!",
+      "action": {
+        "type": "DEEP_LINK",
+        "payload": {
+          "url": "app://campaign/3"
+        }
+      }
+    },
+    {
+      "id": "banner_4",
+      "type": "BANNER_HERO",
+      "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+      "title": "Summer Playhouse Offer 4",
+      "subtitle": "Grab it before it is gone!",
+      "action": {
+        "type": "DEEP_LINK",
+        "payload": {
+          "url": "app://campaign/4"
+        }
+      }
+    },
+    {
+      "id": "grid_1",
+      "type": "PRODUCT_GRID_2X2",
+      "title": "Top Picks 1",
+      "products": [
+        {
+          "id": "prod_summer_1_1",
+          "name": "Product 1-1",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 209,
+          "originalPrice": 309,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_1_1",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "prod_summer_1_2",
+          "name": "Product 1-2",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 219,
+          "originalPrice": 319,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_1_2",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "prod_summer_1_3",
+          "name": "Product 1-3",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 229,
+          "originalPrice": 329,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_1_3",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "prod_summer_1_4",
+          "name": "Product 1-4",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 239,
+          "originalPrice": 339,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_1_4",
+              "quantity": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "grid_2",
+      "type": "PRODUCT_GRID_2X2",
+      "title": "Top Picks 2",
+      "products": [
+        {
+          "id": "prod_summer_2_1",
+          "name": "Product 2-1",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 209,
+          "originalPrice": 309,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_2_1",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "prod_summer_2_2",
+          "name": "Product 2-2",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 219,
+          "originalPrice": 319,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_2_2",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "prod_summer_2_3",
+          "name": "Product 2-3",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 229,
+          "originalPrice": 329,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_2_3",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "prod_summer_2_4",
+          "name": "Product 2-4",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 239,
+          "originalPrice": 339,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_2_4",
+              "quantity": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "grid_3",
+      "type": "PRODUCT_GRID_2X2",
+      "title": "Top Picks 3",
+      "products": [
+        {
+          "id": "prod_summer_3_1",
+          "name": "Product 3-1",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 209,
+          "originalPrice": 309,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_3_1",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "prod_summer_3_2",
+          "name": "Product 3-2",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 219,
+          "originalPrice": 319,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_3_2",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "prod_summer_3_3",
+          "name": "Product 3-3",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 229,
+          "originalPrice": 329,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_3_3",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "prod_summer_3_4",
+          "name": "Product 3-4",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 239,
+          "originalPrice": 339,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_3_4",
+              "quantity": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "grid_4",
+      "type": "PRODUCT_GRID_2X2",
+      "title": "Top Picks 4",
+      "products": [
+        {
+          "id": "prod_summer_4_1",
+          "name": "Product 4-1",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 209,
+          "originalPrice": 309,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_4_1",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "prod_summer_4_2",
+          "name": "Product 4-2",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 219,
+          "originalPrice": 319,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_4_2",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "prod_summer_4_3",
+          "name": "Product 4-3",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 229,
+          "originalPrice": 329,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_4_3",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "prod_summer_4_4",
+          "name": "Product 4-4",
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
+          "price": 239,
+          "originalPrice": 339,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "prod_summer_4_4",
+              "quantity": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "collection_1",
+      "type": "DYNAMIC_COLLECTION",
+      "title": "Outdoor Games Collection",
+      "themeTag": "#EF476F",
+      "items": [
+        {
+          "id": "item_summer_1_1",
+          "name": "Outdoor Games Item 1",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 104,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_1_1",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_1_2",
+          "name": "Outdoor Games Item 2",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 109,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_1_2",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_1_3",
+          "name": "Outdoor Games Item 3",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 114,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_1_3",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_1_4",
+          "name": "Outdoor Games Item 4",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 119,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_1_4",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_1_5",
+          "name": "Outdoor Games Item 5",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 124,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_1_5",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_1_6",
+          "name": "Outdoor Games Item 6",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 129,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_1_6",
+              "quantity": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "collection_2",
+      "type": "DYNAMIC_COLLECTION",
+      "title": "Sunscreen Collection",
+      "themeTag": "#EF476F",
+      "items": [
+        {
+          "id": "item_summer_2_1",
+          "name": "Sunscreen Item 1",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 104,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_2_1",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_2_2",
+          "name": "Sunscreen Item 2",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 109,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_2_2",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_2_3",
+          "name": "Sunscreen Item 3",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 114,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_2_3",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_2_4",
+          "name": "Sunscreen Item 4",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 119,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_2_4",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_2_5",
+          "name": "Sunscreen Item 5",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 124,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_2_5",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_2_6",
+          "name": "Sunscreen Item 6",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 129,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_2_6",
+              "quantity": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "collection_3",
+      "type": "DYNAMIC_COLLECTION",
+      "title": "Pool Toys Collection",
+      "themeTag": "#EF476F",
+      "items": [
+        {
+          "id": "item_summer_3_1",
+          "name": "Pool Toys Item 1",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 104,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_3_1",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_3_2",
+          "name": "Pool Toys Item 2",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 109,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_3_2",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_3_3",
+          "name": "Pool Toys Item 3",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 114,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_3_3",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_3_4",
+          "name": "Pool Toys Item 4",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 119,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_3_4",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_3_5",
+          "name": "Pool Toys Item 5",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 124,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_3_5",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_3_6",
+          "name": "Pool Toys Item 6",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 129,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_3_6",
+              "quantity": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "collection_4",
+      "type": "DYNAMIC_COLLECTION",
+      "title": "Outdoor Games Collection",
+      "themeTag": "#EF476F",
+      "items": [
+        {
+          "id": "item_summer_4_1",
+          "name": "Outdoor Games Item 1",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 104,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_4_1",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_4_2",
+          "name": "Outdoor Games Item 2",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 109,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_4_2",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_4_3",
+          "name": "Outdoor Games Item 3",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 114,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_4_3",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_4_4",
+          "name": "Outdoor Games Item 4",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 119,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_4_4",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_4_5",
+          "name": "Outdoor Games Item 5",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 124,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_4_5",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_4_6",
+          "name": "Outdoor Games Item 6",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 129,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_4_6",
+              "quantity": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "collection_5",
+      "type": "DYNAMIC_COLLECTION",
+      "title": "Sunscreen Collection",
+      "themeTag": "#EF476F",
+      "items": [
+        {
+          "id": "item_summer_5_1",
+          "name": "Sunscreen Item 1",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 104,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_5_1",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_5_2",
+          "name": "Sunscreen Item 2",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 109,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_5_2",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_5_3",
+          "name": "Sunscreen Item 3",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 114,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_5_3",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_5_4",
+          "name": "Sunscreen Item 4",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 119,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_5_4",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_5_5",
+          "name": "Sunscreen Item 5",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 124,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_5_5",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_5_6",
+          "name": "Sunscreen Item 6",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 129,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_5_6",
+              "quantity": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "collection_6",
+      "type": "DYNAMIC_COLLECTION",
+      "title": "Pool Toys Collection",
+      "themeTag": "#EF476F",
+      "items": [
+        {
+          "id": "item_summer_6_1",
+          "name": "Pool Toys Item 1",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 104,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_6_1",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_6_2",
+          "name": "Pool Toys Item 2",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 109,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_6_2",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_6_3",
+          "name": "Pool Toys Item 3",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 114,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_6_3",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_6_4",
+          "name": "Pool Toys Item 4",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 119,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_6_4",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_6_5",
+          "name": "Pool Toys Item 5",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 124,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_6_5",
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "id": "item_summer_6_6",
+          "name": "Pool Toys Item 6",
+          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
+          "price": 129,
+          "action": {
+            "type": "ADD_TO_CART",
+            "payload": {
+              "productId": "item_summer_6_6",
+              "quantity": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "NEW_COMPONENT_V2",
+      "someData": 123
+    },
+    {
+      "type": "BROKEN_COMPONENT",
+      "id": "broken_1"
+    }
+  ]
+}
