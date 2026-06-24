@@ -1,9 +1,14 @@
 import React, { useState } from 'react';
 import { CampaignContext } from './CampaignContext';
-import { CampaignType } from './campaigns';
+import { Campaign } from './campaigns';
 
-export const CampaignProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [currentCampaign, setCampaign] = useState<CampaignType>('default');
+interface CampaignProviderProps {
+  initialCampaign?: Campaign;
+  children: React.ReactNode;
+}
+
+export const CampaignProvider: React.FC<CampaignProviderProps> = ({ initialCampaign, children }) => {
+  const [currentCampaign, setCampaign] = useState<Campaign | null>(initialCampaign || null);
 
   return (
     <CampaignContext.Provider value={{ currentCampaign, setCampaign }}>

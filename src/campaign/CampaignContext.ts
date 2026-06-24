@@ -1,13 +1,13 @@
 import { createContext, useContext } from 'react';
-import { CampaignType } from './campaigns';
+import { Campaign } from './campaigns';
 
 export interface CampaignContextValue {
-  currentCampaign: CampaignType;
-  setCampaign: (campaign: CampaignType) => void;
+  currentCampaign: Campaign | null;
+  setCampaign: (campaign: Campaign | null) => void;
 }
 
 export const CampaignContext = createContext<CampaignContextValue>({
-  currentCampaign: 'default',
+  currentCampaign: null,
   setCampaign: () => {},
 });
 
