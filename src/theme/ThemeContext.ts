@@ -1,21 +1,17 @@
 import { createContext, useContext } from 'react';
 
 export interface Theme {
-  mode: 'light' | 'dark';
-  colors: {
-    primary: string;
-    background: string;
-    text: string;
-  };
+  primary: string;
+  secondary: string;
+  background: string;
+  text: string;
 }
 
 export const defaultTheme: Theme = {
-  mode: 'light',
-  colors: {
-    primary: '#007AFF',
-    background: '#FFFFFF',
-    text: '#000000',
-  }
+  primary: '#007AFF',
+  secondary: '#5856D6',
+  background: '#FFFFFF',
+  text: '#000000',
 };
 
 export const ThemeContext = createContext<Theme>(defaultTheme);
