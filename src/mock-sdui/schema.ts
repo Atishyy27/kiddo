@@ -69,11 +69,12 @@ export const SDUIFullScreenOverlaySchema = z.object({
   animation_url: z.string(),
 });
 
-export const SDUIComponentSchema = z.discriminatedUnion('type', [
+export const SDUIComponentSchema = z.union([
   SDUIBannerHeroSchema,
   SDUIProductGrid2x2Schema,
   SDUIDynamicCollectionSchema,
   SDUIFullScreenOverlaySchema,
+  z.object({ type: z.string() }).passthrough(), // Catch-all for unknown components
 ]);
 
 export const SDUIPagePayloadSchema = z.object({

@@ -31,6 +31,12 @@
       }
     },
     {
+      "id": "unknown_test_1",
+      "type": "NEW_COMPONENT_V2",
+      "title": "I am a new component",
+      "description": "I should be handled gracefully"
+    },
+    {
       "id": "banner_2",
       "type": "BANNER_HERO",
       "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
