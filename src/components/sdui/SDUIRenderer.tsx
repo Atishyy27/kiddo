@@ -14,6 +14,9 @@ export const SDUIRenderer: React.FC<SDUIRendererProps> = ({
   components,
   contentContainerStyle 
 }) => {
+  if (__DEV__) {
+    console.count('[Render] SDUIRenderer');
+  }
 
   const renderItem = useCallback(({ item }: ListRenderItemInfo<SDUIComponent>) => {
     return <SDUIFactory component={item} />;

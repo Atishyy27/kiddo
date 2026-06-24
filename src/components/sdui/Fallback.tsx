@@ -1,11 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
-interface FallbackProps {
-  type: string;
-}
-
-export const UnknownComponentFallback: React.FC<FallbackProps> = ({ type }) => {
+export const UnknownComponentFallback: React.FC<{ type: string }> = ({ type }) => {
   // In production, this returns null to silently ignore unknown blocks.
   // In development, it visibly highlights the missing component to aid debugging.
   if (!__DEV__) return null;
