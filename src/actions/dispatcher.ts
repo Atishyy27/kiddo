@@ -1,22 +1,45 @@
-import { SDUIAction } from './types';
+import { SDUIAction, ActionType, ActionPayloadMap } from './types';
 import { useCartStore } from '../store/cartStore';
 
-export const dispatchAction = (action: SDUIAction) => {
-  console.log(`[Dispatcher] Dispatching action: ${action.type}`, action.payload);
+type ActionHandlers = {
+  [K in ActionType]: (payload?: ActionPayloadMap[K]) => void;
+};
 
-  switch (action.type) {
-    case 'ADD_TO_CART':
-      if (action.payload?.productId) {
-        useCartStore.getState().addItem(action.payload.productId);
+const actionHandlers: ActionHandlers = {
+  ADD_TO_CART: (payload) => {
+    if (payload?.productId) {
+      useCartStore.getState().addItem(payload.productId);
+    }
+  },
+  DEEP_LINK: (payload) => {
+    if (__DEV__) {
+      console.log(`[Dispatcher] Navigating to: ${payload?.url}`);
+    }
+  },
+  APPLY_MYSTERY_GIFT_COUPON: (payload) => {
+    if (__DEV__) {
+      console.log(`[Dispatcher] Applying coupon: ${payload?.couponCode}`);
+    }
+  }
+};
+
+export const dispatchAction = (action: SDUIAction) => {
+  if (__DEV__) {
+    console.log(`[Dispatcher] Dispatching action: ${action.type}`, action.payload);
+  }
+
+  const handler = actionHandlers[action.type] as (payload?: any) => void;
+  if (handler) {
+    try {
+      handler(action.payload);
+    } catch (error) {
+      if (__DEV__) {
+        console.error(`[Dispatcher] Error executing action ${action.type}:`, error);
       }
-      break;
-    case 'DEEP_LINK':
-      console.log(`[Dispatcher] Navigating to: ${action.payload?.url}`);
-      break;
-    case 'APPLY_MYSTERY_GIFT_COUPON':
-      console.log(`[Dispatcher] Applying coupon: ${action.payload?.couponCode}`);
-      break;
-    default:
+    }
+  } else {
+    if (__DEV__) {
       console.warn(`[Dispatcher] Unhandled action type: ${action.type}`);
+    }
   }
 };
