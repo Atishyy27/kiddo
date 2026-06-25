@@ -1,854 +1,148 @@
 {
   "metadata": {
-    "pageId": "home_01",
-    "version": "1.0.0",
-    "generatedAt": "2026-06-24T22:38:27.307Z"
+    "pageId": "home_03",
+    "version": "1.2.0",
+    "generatedAt": "2026-06-25T01:30:00.000Z"
   },
   "theme": {
-    "primary": "#8338EC",
-    "secondary": "#FF006E",
-    "background": "#10002B",
-    "text": "#F8F9FA"
+    "primary": "#7C3AED",
+    "secondary": "#F472B6",
+    "background": "#FDF4FF",
+    "text": "#4A044E"
   },
   "campaign": {
     "id": "mystery_gift_carnival",
-    "name": "Mystery Gift Carnival",
-    "overlay": "dark",
-    "animation_url": "https://assets.lottiefiles.com/mystery_carnival.json"
+    "name": "Mystery Carnival"
   },
   "components": [
     {
-      "id": "overlay_1",
+      "id": "mystery_overlay",
       "type": "FULL_SCREEN_OVERLAY",
-      "animation_url": "https://assets.lottiefiles.com/mystery_gift.json"
+      "animation_url": "https://lottie.host/294b684d-d6b4-4116-ab35-85fd576d41ff/1J8V1G1lPZ.json"
     },
     {
-      "id": "banner_1",
-      "type": "BANNER_HERO",
-      "imageUrl": "https://images.unsplash.com/photo-1513151233558-d860c5398176",
-      "title": "Mystery Gift Carnival Offer 1",
-      "subtitle": "Grab it before it is gone!",
-      "action": {
-        "type": "DEEP_LINK",
-        "payload": {
-          "url": "app://campaign/1"
+      "id": "carousel_3",
+      "type": "BANNER_CAROUSEL",
+      "banners": [
+        {
+          "id": "mys_b1",
+          "imageUrl": "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=800",
+          "title": "Carnival Rewards",
+          "subtitle": "Unbox daily surprises",
+          "ctaText": "Play Now",
+          "action": { "type": "APPLY_MYSTERY_GIFT_COUPON", "payload": { "couponCode": "MYSTERY20" } }
+        },
+        {
+          "id": "mys_b2",
+          "imageUrl": "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800",
+          "title": "Grand Prizes",
+          "subtitle": "Every spin wins",
+          "ctaText": "Spin",
+          "action": { "type": "APPLY_MYSTERY_GIFT_COUPON", "payload": { "couponCode": "CARNIVAL" } }
+        },
+        {
+          "id": "mys_b3",
+          "imageUrl": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800",
+          "title": "Flash Offers",
+          "subtitle": "Valid for next 1 hour",
+          "ctaText": "Unlock",
+          "action": { "type": "APPLY_MYSTERY_GIFT_COUPON", "payload": { "couponCode": "FLASH1H" } }
         }
-      }
+      ]
     },
     {
-      "id": "banner_2",
-      "type": "BANNER_HERO",
-      "imageUrl": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819",
-      "title": "Mystery Gift Carnival Offer 2",
-      "subtitle": "Grab it before it is gone!",
-      "action": {
-        "type": "DEEP_LINK",
-        "payload": {
-          "url": "app://campaign/2"
-        }
-      }
-    },
-    {
-      "id": "banner_3",
-      "type": "BANNER_HERO",
-      "imageUrl": "https://images.unsplash.com/photo-1513151233558-d860c5398176",
-      "title": "Mystery Gift Carnival Offer 3",
-      "subtitle": "Grab it before it is gone!",
-      "action": {
-        "type": "DEEP_LINK",
-        "payload": {
-          "url": "app://campaign/3"
-        }
-      }
-    },
-    {
-      "id": "banner_4",
-      "type": "BANNER_HERO",
-      "imageUrl": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819",
-      "title": "Mystery Gift Carnival Offer 4",
-      "subtitle": "Grab it before it is gone!",
-      "action": {
-        "type": "DEEP_LINK",
-        "payload": {
-          "url": "app://campaign/4"
-        }
-      }
-    },
-    {
-      "id": "grid_1",
+      "id": "grid_lucky_draw",
       "type": "PRODUCT_GRID_2X2",
-      "title": "Top Picks 1",
+      "title": "Lucky Draw Passes",
+      "subtitle": "Win big this season",
       "products": [
         {
-          "id": "prod_mystery_1_1",
-          "name": "Product 1-1",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 209,
-          "originalPrice": 309,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_1_1",
-              "quantity": 1
-            }
-          }
+          "id": "mys_ld_1",
+          "name": "Gold Tier Pass",
+          "imageUrl": "https://images.unsplash.com/photo-1589828135874-ce444fae9f50?w=400",
+          "price": 999,
+          "originalPrice": 1499,
+          "discountText": "500 OFF",
+          "campaignTag": "VIP",
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "mys_ld_1", "quantity": 1 } }
         },
         {
-          "id": "prod_mystery_1_2",
-          "name": "Product 1-2",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 219,
-          "originalPrice": 319,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_1_2",
-              "quantity": 1
-            }
-          }
+          "id": "mys_ld_2",
+          "name": "Silver Tier Pass",
+          "imageUrl": "https://images.unsplash.com/photo-1620288627223-53302f4e8c74?w=400",
+          "price": 499,
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "mys_ld_2", "quantity": 1 } }
         },
         {
-          "id": "prod_mystery_1_3",
-          "name": "Product 1-3",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 229,
-          "originalPrice": 329,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_1_3",
-              "quantity": 1
-            }
-          }
+          "id": "mys_ld_3",
+          "name": "Bronze Tier Pass",
+          "imageUrl": "https://images.unsplash.com/photo-1622359487771-36b1de47d7fa?w=400",
+          "price": 199,
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "mys_ld_3", "quantity": 1 } }
         },
         {
-          "id": "prod_mystery_1_4",
-          "name": "Product 1-4",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 239,
-          "originalPrice": 339,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_1_4",
-              "quantity": 1
-            }
-          }
+          "id": "mys_ld_4",
+          "name": "Carnival Token Bundle",
+          "imageUrl": "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=400",
+          "price": 99,
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "mys_ld_4", "quantity": 1 } }
         }
       ]
     },
     {
-      "id": "grid_2",
-      "type": "PRODUCT_GRID_2X2",
-      "title": "Top Picks 2",
-      "products": [
-        {
-          "id": "prod_mystery_2_1",
-          "name": "Product 2-1",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 209,
-          "originalPrice": 309,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_2_1",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_mystery_2_2",
-          "name": "Product 2-2",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 219,
-          "originalPrice": 319,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_2_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_mystery_2_3",
-          "name": "Product 2-3",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 229,
-          "originalPrice": 329,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_2_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_mystery_2_4",
-          "name": "Product 2-4",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 239,
-          "originalPrice": 339,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_2_4",
-              "quantity": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "grid_3",
-      "type": "PRODUCT_GRID_2X2",
-      "title": "Top Picks 3",
-      "products": [
-        {
-          "id": "prod_mystery_3_1",
-          "name": "Product 3-1",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 209,
-          "originalPrice": 309,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_3_1",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_mystery_3_2",
-          "name": "Product 3-2",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 219,
-          "originalPrice": 319,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_3_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_mystery_3_3",
-          "name": "Product 3-3",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 229,
-          "originalPrice": 329,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_3_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_mystery_3_4",
-          "name": "Product 3-4",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 239,
-          "originalPrice": 339,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_3_4",
-              "quantity": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "grid_4",
-      "type": "PRODUCT_GRID_2X2",
-      "title": "Top Picks 4",
-      "products": [
-        {
-          "id": "prod_mystery_4_1",
-          "name": "Product 4-1",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 209,
-          "originalPrice": 309,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_4_1",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_mystery_4_2",
-          "name": "Product 4-2",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 219,
-          "originalPrice": 319,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_4_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_mystery_4_3",
-          "name": "Product 4-3",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 229,
-          "originalPrice": 329,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_4_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_mystery_4_4",
-          "name": "Product 4-4",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 239,
-          "originalPrice": 339,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_mystery_4_4",
-              "quantity": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "collection_1",
+      "id": "collection_mystery_boxes",
       "type": "DYNAMIC_COLLECTION",
-      "title": "Carnival Games Collection",
-      "themeTag": "#8338EC",
+      "title": "Mystery Boxes",
+      "subtitle": "Guaranteed value inside",
       "items": [
         {
-          "id": "item_mystery_1_1",
-          "name": "Carnival Games Item 1",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 104,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_1_1",
-              "quantity": 1
-            }
-          }
+          "id": "mys_mb_1",
+          "name": "Tech Mystery Box",
+          "imageUrl": "https://images.unsplash.com/photo-1548883354-7622d03aca27?w=300",
+          "price": 2999,
+          "originalPrice": 4999,
+          "discountText": "40% OFF",
+          "campaignTag": "Premium",
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "mys_mb_1", "quantity": 1 } }
         },
         {
-          "id": "item_mystery_1_2",
-          "name": "Carnival Games Item 2",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 109,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_1_2",
-              "quantity": 1
-            }
-          }
+          "id": "mys_mb_2",
+          "name": "Snack Mystery Box",
+          "imageUrl": "https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=300",
+          "price": 499,
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "mys_mb_2", "quantity": 1 } }
         },
         {
-          "id": "item_mystery_1_3",
-          "name": "Carnival Games Item 3",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 114,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_1_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_1_4",
-          "name": "Carnival Games Item 4",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 119,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_1_4",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_1_5",
-          "name": "Carnival Games Item 5",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 124,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_1_5",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_1_6",
-          "name": "Carnival Games Item 6",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 129,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_1_6",
-              "quantity": 1
-            }
-          }
+          "id": "mys_mb_3",
+          "name": "Stationery Mystery Box",
+          "imageUrl": "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=300",
+          "price": 799,
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "mys_mb_3", "quantity": 1 } }
         }
       ]
     },
     {
-      "id": "collection_2",
+      "id": "collection_coupons",
       "type": "DYNAMIC_COLLECTION",
-      "title": "Gifts Collection",
-      "themeTag": "#8338EC",
+      "title": "Digital Coupons",
+      "subtitle": "Save big on your next order",
       "items": [
         {
-          "id": "item_mystery_2_1",
-          "name": "Gifts Item 1",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 104,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_2_1",
-              "quantity": 1
-            }
-          }
+          "id": "mys_cp_1",
+          "name": "50% Off Voucher",
+          "imageUrl": "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=300",
+          "price": 100,
+          "campaignTag": "Hot",
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "mys_cp_1", "quantity": 1 } }
         },
         {
-          "id": "item_mystery_2_2",
-          "name": "Gifts Item 2",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 109,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_2_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_2_3",
-          "name": "Gifts Item 3",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 114,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_2_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_2_4",
-          "name": "Gifts Item 4",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 119,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_2_4",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_2_5",
-          "name": "Gifts Item 5",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 124,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_2_5",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_2_6",
-          "name": "Gifts Item 6",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 129,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_2_6",
-              "quantity": 1
-            }
-          }
+          "id": "mys_cp_2",
+          "name": "Free Delivery Pass (1 month)",
+          "imageUrl": "https://images.unsplash.com/photo-1586769852044-692d6e3703f0?w=300",
+          "price": 149,
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "mys_cp_2", "quantity": 1 } }
         }
       ]
-    },
-    {
-      "id": "collection_3",
-      "type": "DYNAMIC_COLLECTION",
-      "title": "Surprise Boxes Collection",
-      "themeTag": "#8338EC",
-      "items": [
-        {
-          "id": "item_mystery_3_1",
-          "name": "Surprise Boxes Item 1",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 104,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_3_1",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_3_2",
-          "name": "Surprise Boxes Item 2",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 109,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_3_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_3_3",
-          "name": "Surprise Boxes Item 3",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 114,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_3_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_3_4",
-          "name": "Surprise Boxes Item 4",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 119,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_3_4",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_3_5",
-          "name": "Surprise Boxes Item 5",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 124,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_3_5",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_3_6",
-          "name": "Surprise Boxes Item 6",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 129,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_3_6",
-              "quantity": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "collection_4",
-      "type": "DYNAMIC_COLLECTION",
-      "title": "Carnival Games Collection",
-      "themeTag": "#8338EC",
-      "items": [
-        {
-          "id": "item_mystery_4_1",
-          "name": "Carnival Games Item 1",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 104,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_4_1",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_4_2",
-          "name": "Carnival Games Item 2",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 109,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_4_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_4_3",
-          "name": "Carnival Games Item 3",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 114,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_4_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_4_4",
-          "name": "Carnival Games Item 4",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 119,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_4_4",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_4_5",
-          "name": "Carnival Games Item 5",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 124,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_4_5",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_4_6",
-          "name": "Carnival Games Item 6",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 129,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_4_6",
-              "quantity": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "collection_5",
-      "type": "DYNAMIC_COLLECTION",
-      "title": "Gifts Collection",
-      "themeTag": "#8338EC",
-      "items": [
-        {
-          "id": "item_mystery_5_1",
-          "name": "Gifts Item 1",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 104,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_5_1",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_5_2",
-          "name": "Gifts Item 2",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 109,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_5_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_5_3",
-          "name": "Gifts Item 3",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 114,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_5_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_5_4",
-          "name": "Gifts Item 4",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 119,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_5_4",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_5_5",
-          "name": "Gifts Item 5",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 124,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_5_5",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_5_6",
-          "name": "Gifts Item 6",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 129,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_5_6",
-              "quantity": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "collection_6",
-      "type": "DYNAMIC_COLLECTION",
-      "title": "Surprise Boxes Collection",
-      "themeTag": "#8338EC",
-      "items": [
-        {
-          "id": "item_mystery_6_1",
-          "name": "Surprise Boxes Item 1",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 104,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_6_1",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_6_2",
-          "name": "Surprise Boxes Item 2",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 109,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_6_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_6_3",
-          "name": "Surprise Boxes Item 3",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 114,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_6_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_6_4",
-          "name": "Surprise Boxes Item 4",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 119,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_6_4",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_6_5",
-          "name": "Surprise Boxes Item 5",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 124,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_6_5",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_mystery_6_6",
-          "name": "Surprise Boxes Item 6",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 129,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_mystery_6_6",
-              "quantity": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "type": "NEW_COMPONENT_V2",
-      "someData": 123
-    },
-    {
-      "type": "BROKEN_COMPONENT",
-      "id": "broken_1"
     }
   ]
 }

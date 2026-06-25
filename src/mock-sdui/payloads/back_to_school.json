@@ -1,849 +1,185 @@
 {
   "metadata": {
     "pageId": "home_01",
-    "version": "1.0.0",
-    "generatedAt": "2026-06-24T22:38:27.296Z"
+    "version": "1.2.0",
+    "generatedAt": "2026-06-25T01:30:00.000Z"
   },
   "theme": {
-    "primary": "#FFD166",
-    "secondary": "#118AB2",
-    "background": "#F8F9FA",
-    "text": "#212529"
+    "primary": "#2563EB",
+    "secondary": "#10B981",
+    "background": "#F0FDF4",
+    "text": "#0F172A"
   },
   "campaign": {
     "id": "back_to_school",
-    "name": "Back to School",
-    "overlay": null,
-    "animation_url": null
+    "name": "Back To School"
   },
   "components": [
     {
-      "id": "banner_1",
-      "type": "BANNER_HERO",
-      "imageUrl": "https://images.unsplash.com/photo-1503676382389-08246a48fbf2",
-      "title": "Back to School Offer 1",
-      "subtitle": "Grab it before it is gone!",
-      "action": {
-        "type": "DEEP_LINK",
-        "payload": {
-          "url": "app://campaign/1"
-        }
-      }
+      "id": "bts_overlay",
+      "type": "FULL_SCREEN_OVERLAY",
+      "animation_url": "https://assets9.lottiefiles.com/packages/lf20_rovf9gzu.json"
     },
     {
-      "id": "banner_2",
-      "type": "BANNER_HERO",
-      "imageUrl": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b",
-      "title": "Back to School Offer 2",
-      "subtitle": "Grab it before it is gone!",
-      "action": {
-        "type": "DEEP_LINK",
-        "payload": {
-          "url": "app://campaign/2"
+      "id": "carousel_1",
+      "type": "BANNER_CAROUSEL",
+      "banners": [
+        {
+          "id": "b1",
+          "imageUrl": "https://images.unsplash.com/photo-1546410531-bea4adedb0c1?w=800",
+          "title": "Welcome Back!",
+          "subtitle": "Get ready for the new term",
+          "ctaText": "Shop Now",
+          "action": { "type": "DEEP_LINK", "payload": { "url": "app://school/1" } }
+        },
+        {
+          "id": "b2",
+          "imageUrl": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800",
+          "title": "Stationery Sale",
+          "subtitle": "Up to 40% Off",
+          "ctaText": "Claim Offer",
+          "action": { "type": "DEEP_LINK", "payload": { "url": "app://school/2" } }
+        },
+        {
+          "id": "b3",
+          "imageUrl": "https://images.unsplash.com/photo-1577896851231-70ef18881754?w=800",
+          "title": "Fresh Uniforms",
+          "subtitle": "Smart looks for smart kids",
+          "ctaText": "View Range",
+          "action": { "type": "DEEP_LINK", "payload": { "url": "app://school/3" } }
         }
-      }
+      ]
     },
     {
-      "id": "banner_3",
-      "type": "BANNER_HERO",
-      "imageUrl": "https://images.unsplash.com/photo-1503676382389-08246a48fbf2",
-      "title": "Back to School Offer 3",
-      "subtitle": "Grab it before it is gone!",
-      "action": {
-        "type": "DEEP_LINK",
-        "payload": {
-          "url": "app://campaign/3"
+      "id": "collection_lunchboxes",
+      "type": "DYNAMIC_COLLECTION",
+      "title": "Lunchboxes",
+      "subtitle": "Keep food fresh all day",
+      "viewAllAction": { "type": "DEEP_LINK", "payload": { "url": "app://school/lunch" } },
+      "items": [
+        {
+          "id": "bts_lunch_1",
+          "name": "Bento Lunch Box",
+          "imageUrl": "https://images.unsplash.com/photo-1596647209765-a859e0a78720?w=300",
+          "price": 599,
+          "originalPrice": 899,
+          "discountText": "33% OFF",
+          "campaignTag": "Bestseller",
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "bts_lunch_1", "quantity": 1 } }
+        },
+        {
+          "id": "bts_lunch_2",
+          "name": "Insulated Meal Bag",
+          "imageUrl": "https://images.unsplash.com/photo-1622325372337-ee479f67d45a?w=300",
+          "price": 499,
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "bts_lunch_2", "quantity": 1 } }
+        },
+        {
+          "id": "bts_lunch_3",
+          "name": "Snack Containers Set",
+          "imageUrl": "https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=300",
+          "price": 299,
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "bts_lunch_3", "quantity": 1 } }
         }
-      }
+      ]
     },
     {
-      "id": "banner_4",
-      "type": "BANNER_HERO",
-      "imageUrl": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b",
-      "title": "Back to School Offer 4",
-      "subtitle": "Grab it before it is gone!",
-      "action": {
-        "type": "DEEP_LINK",
-        "payload": {
-          "url": "app://campaign/4"
-        }
-      }
-    },
-    {
-      "id": "grid_1",
+      "id": "grid_stationery",
       "type": "PRODUCT_GRID_2X2",
-      "title": "Top Picks 1",
+      "title": "Stationery",
+      "subtitle": "Pens, pencils, and more",
+      "viewAllAction": { "type": "DEEP_LINK", "payload": { "url": "app://school/stationery" } },
       "products": [
         {
-          "id": "prod_bts_1_1",
-          "name": "Product 1-1",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 209,
-          "originalPrice": 309,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_1_1",
-              "quantity": 1
-            }
-          }
+          "id": "bts_stat_1",
+          "name": "Classic Yellow Pencil Set",
+          "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?w=400",
+          "price": 99,
+          "campaignTag": "Essential",
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "bts_stat_1", "quantity": 1 } }
         },
         {
-          "id": "prod_bts_1_2",
-          "name": "Product 1-2",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 219,
-          "originalPrice": 319,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_1_2",
-              "quantity": 1
-            }
-          }
+          "id": "bts_stat_2",
+          "name": "Geometric Notebook",
+          "imageUrl": "https://images.unsplash.com/photo-1531346878377-a541e4a11f29?w=400",
+          "price": 149,
+          "originalPrice": 199,
+          "discountText": "25% OFF",
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "bts_stat_2", "quantity": 1 } }
         },
         {
-          "id": "prod_bts_1_3",
-          "name": "Product 1-3",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 229,
-          "originalPrice": 329,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_1_3",
-              "quantity": 1
-            }
-          }
+          "id": "bts_stat_3",
+          "name": "Color Markers set of 12",
+          "imageUrl": "https://images.unsplash.com/photo-1581452695509-30cb32dce717?w=400",
+          "price": 299,
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "bts_stat_3", "quantity": 1 } }
         },
         {
-          "id": "prod_bts_1_4",
-          "name": "Product 1-4",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 239,
-          "originalPrice": 339,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_1_4",
-              "quantity": 1
-            }
-          }
+          "id": "bts_stat_4",
+          "name": "Scientific Calculator",
+          "imageUrl": "https://images.unsplash.com/photo-1587145820266-a5951ee6f620?w=400",
+          "price": 899,
+          "originalPrice": 1299,
+          "discountText": "400 OFF",
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "bts_stat_4", "quantity": 1 } }
         }
       ]
     },
     {
-      "id": "grid_2",
-      "type": "PRODUCT_GRID_2X2",
-      "title": "Top Picks 2",
-      "products": [
-        {
-          "id": "prod_bts_2_1",
-          "name": "Product 2-1",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 209,
-          "originalPrice": 309,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_2_1",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_bts_2_2",
-          "name": "Product 2-2",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 219,
-          "originalPrice": 319,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_2_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_bts_2_3",
-          "name": "Product 2-3",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 229,
-          "originalPrice": 329,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_2_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_bts_2_4",
-          "name": "Product 2-4",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 239,
-          "originalPrice": 339,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_2_4",
-              "quantity": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "grid_3",
-      "type": "PRODUCT_GRID_2X2",
-      "title": "Top Picks 3",
-      "products": [
-        {
-          "id": "prod_bts_3_1",
-          "name": "Product 3-1",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 209,
-          "originalPrice": 309,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_3_1",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_bts_3_2",
-          "name": "Product 3-2",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 219,
-          "originalPrice": 319,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_3_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_bts_3_3",
-          "name": "Product 3-3",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 229,
-          "originalPrice": 329,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_3_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_bts_3_4",
-          "name": "Product 3-4",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 239,
-          "originalPrice": 339,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_3_4",
-              "quantity": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "grid_4",
-      "type": "PRODUCT_GRID_2X2",
-      "title": "Top Picks 4",
-      "products": [
-        {
-          "id": "prod_bts_4_1",
-          "name": "Product 4-1",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 209,
-          "originalPrice": 309,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_4_1",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_bts_4_2",
-          "name": "Product 4-2",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 219,
-          "originalPrice": 319,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_4_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_bts_4_3",
-          "name": "Product 4-3",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 229,
-          "originalPrice": 329,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_4_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "prod_bts_4_4",
-          "name": "Product 4-4",
-          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200",
-          "price": 239,
-          "originalPrice": 339,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "prod_bts_4_4",
-              "quantity": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "collection_1",
+      "id": "collection_bags",
       "type": "DYNAMIC_COLLECTION",
-      "title": "Backpacks Collection",
-      "themeTag": "#FFD166",
+      "title": "School Bags",
+      "subtitle": "Durable and stylish",
       "items": [
         {
-          "id": "item_bts_1_1",
-          "name": "Backpacks Item 1",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 104,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_1_1",
-              "quantity": 1
-            }
-          }
+          "id": "bts_bag_1",
+          "name": "Urban Explorer Backpack",
+          "imageUrl": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300",
+          "price": 1299,
+          "originalPrice": 1999,
+          "discountText": "35% OFF",
+          "campaignTag": "Premium",
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "bts_bag_1", "quantity": 1 } }
         },
         {
-          "id": "item_bts_1_2",
-          "name": "Backpacks Item 2",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 109,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_1_2",
-              "quantity": 1
-            }
-          }
+          "id": "bts_bag_2",
+          "name": "Canvas Tote Bag",
+          "imageUrl": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=300",
+          "price": 499,
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "bts_bag_2", "quantity": 1 } }
         },
         {
-          "id": "item_bts_1_3",
-          "name": "Backpacks Item 3",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 114,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_1_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_1_4",
-          "name": "Backpacks Item 4",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 119,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_1_4",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_1_5",
-          "name": "Backpacks Item 5",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 124,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_1_5",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_1_6",
-          "name": "Backpacks Item 6",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 129,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_1_6",
-              "quantity": 1
-            }
-          }
+          "id": "bts_bag_3",
+          "name": "Sports Duffle Bag",
+          "imageUrl": "https://images.unsplash.com/photo-1491637639811-60e27561a4bc?w=300",
+          "price": 899,
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "bts_bag_3", "quantity": 1 } }
         }
       ]
     },
     {
-      "id": "collection_2",
+      "id": "collection_bottles",
       "type": "DYNAMIC_COLLECTION",
-      "title": "Lunchboxes Collection",
-      "themeTag": "#FFD166",
+      "title": "Water Bottles",
+      "subtitle": "Stay hydrated",
       "items": [
         {
-          "id": "item_bts_2_1",
-          "name": "Lunchboxes Item 1",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 104,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_2_1",
-              "quantity": 1
-            }
-          }
+          "id": "bts_bot_1",
+          "name": "Stainless Water Bottle",
+          "imageUrl": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=300",
+          "price": 499,
+          "originalPrice": 799,
+          "discountText": "40% OFF",
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "bts_bot_1", "quantity": 1 } }
         },
         {
-          "id": "item_bts_2_2",
-          "name": "Lunchboxes Item 2",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 109,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_2_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_2_3",
-          "name": "Lunchboxes Item 3",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 114,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_2_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_2_4",
-          "name": "Lunchboxes Item 4",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 119,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_2_4",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_2_5",
-          "name": "Lunchboxes Item 5",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 124,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_2_5",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_2_6",
-          "name": "Lunchboxes Item 6",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 129,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_2_6",
-              "quantity": 1
-            }
-          }
+          "id": "bts_bot_2",
+          "name": "Glass Hydration Bottle",
+          "imageUrl": "https://images.unsplash.com/photo-1543362906-acfc16c67564?w=300",
+          "price": 349,
+          "action": { "type": "ADD_TO_CART", "payload": { "productId": "bts_bot_2", "quantity": 1 } }
         }
       ]
-    },
-    {
-      "id": "collection_3",
-      "type": "DYNAMIC_COLLECTION",
-      "title": "Stationery Collection",
-      "themeTag": "#FFD166",
-      "items": [
-        {
-          "id": "item_bts_3_1",
-          "name": "Stationery Item 1",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 104,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_3_1",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_3_2",
-          "name": "Stationery Item 2",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 109,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_3_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_3_3",
-          "name": "Stationery Item 3",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 114,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_3_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_3_4",
-          "name": "Stationery Item 4",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 119,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_3_4",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_3_5",
-          "name": "Stationery Item 5",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 124,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_3_5",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_3_6",
-          "name": "Stationery Item 6",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 129,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_3_6",
-              "quantity": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "collection_4",
-      "type": "DYNAMIC_COLLECTION",
-      "title": "Backpacks Collection",
-      "themeTag": "#FFD166",
-      "items": [
-        {
-          "id": "item_bts_4_1",
-          "name": "Backpacks Item 1",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 104,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_4_1",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_4_2",
-          "name": "Backpacks Item 2",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 109,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_4_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_4_3",
-          "name": "Backpacks Item 3",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 114,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_4_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_4_4",
-          "name": "Backpacks Item 4",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 119,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_4_4",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_4_5",
-          "name": "Backpacks Item 5",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 124,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_4_5",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_4_6",
-          "name": "Backpacks Item 6",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 129,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_4_6",
-              "quantity": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "collection_5",
-      "type": "DYNAMIC_COLLECTION",
-      "title": "Lunchboxes Collection",
-      "themeTag": "#FFD166",
-      "items": [
-        {
-          "id": "item_bts_5_1",
-          "name": "Lunchboxes Item 1",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 104,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_5_1",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_5_2",
-          "name": "Lunchboxes Item 2",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 109,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_5_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_5_3",
-          "name": "Lunchboxes Item 3",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 114,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_5_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_5_4",
-          "name": "Lunchboxes Item 4",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 119,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_5_4",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_5_5",
-          "name": "Lunchboxes Item 5",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 124,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_5_5",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_5_6",
-          "name": "Lunchboxes Item 6",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 129,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_5_6",
-              "quantity": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "collection_6",
-      "type": "DYNAMIC_COLLECTION",
-      "title": "Stationery Collection",
-      "themeTag": "#FFD166",
-      "items": [
-        {
-          "id": "item_bts_6_1",
-          "name": "Stationery Item 1",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 104,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_6_1",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_6_2",
-          "name": "Stationery Item 2",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 109,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_6_2",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_6_3",
-          "name": "Stationery Item 3",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 114,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_6_3",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_6_4",
-          "name": "Stationery Item 4",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 119,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_6_4",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_6_5",
-          "name": "Stationery Item 5",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 124,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_6_5",
-              "quantity": 1
-            }
-          }
-        },
-        {
-          "id": "item_bts_6_6",
-          "name": "Stationery Item 6",
-          "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200",
-          "price": 129,
-          "action": {
-            "type": "ADD_TO_CART",
-            "payload": {
-              "productId": "item_bts_6_6",
-              "quantity": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "type": "NEW_COMPONENT_V2",
-      "someData": 123
-    },
-    {
-      "type": "BROKEN_COMPONENT",
-      "id": "broken_1"
     }
   ]
 }

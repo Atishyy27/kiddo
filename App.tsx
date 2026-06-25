@@ -1,10 +1,15 @@
-import React, { useState, useMemo } from 'react';
-import { View, StyleSheet, SafeAreaView, Text, TouchableOpacity } from 'react-native';
+import './wdyr';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { View, StyleSheet, Text, TouchableOpacity, StatusBar, Animated, Dimensions, Image } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { SDUIRenderer } from './src/components/sdui/SDUIRenderer';
 import { ThemeProvider } from './src/theme/ThemeProvider';
 import { CampaignProvider } from './src/campaign/CampaignProvider';
 import { SDUIPagePayloadSchema } from './src/mock-sdui/schema';
-import { CartBadge } from './src/components/CartBadge';
+import { FloatingCart } from './src/components/FloatingCart';
+import { useConfettiStore } from './src/store/confettiStore';
+import { FullScreenOverlay } from './src/components/FullScreenOverlay';
+import ConfettiCannon from 'react-native-confetti-cannon';
 
 // Static imports to bypass Metro bundler dynamic require issues
 import backToSchoolPayload from './src/mock-sdui/payloads/back_to_school.json';
@@ -22,6 +27,19 @@ type PayloadKey = keyof typeof PAYLOADS;
 export default function App() {
   const [activePayloadKey, setActivePayloadKey] = useState<PayloadKey>('back_to_school');
   const [retryCount, setRetryCount] = useState(0);
+  const confettiFire = useConfettiStore(state => state.fire);
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const driftAnim = useRef(new Animated.Value(0)).current;
+  const { width } = Dimensions.get('window');
+
+  useEffect(() => {
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(driftAnim, { toValue: 5, duration: 20000, useNativeDriver: true }),
+        Animated.timing(driftAnim, { toValue: 0, duration: 20000, useNativeDriver: true })
+      ])
+    ).start();
+  }, [driftAnim]);
 
   const payloadResult = useMemo(() => {
     // Artificial dependency on retryCount just to force re-evaluation if needed
@@ -43,43 +61,91 @@ export default function App() {
 
   const payload = payloadResult.data;
 
+  useEffect(() => {
+    console.group("Campaign");
+    console.log("Campaign :", payload.campaign.name);
+    console.log("Theme :", payload.theme.primary);
+    console.log("Components :", payload.components.length);
+    console.groupEnd();
+    
+    // Smooth transition fade-in when campaign changes
+    fadeAnim.setValue(0);
+    Animated.timing(fadeAnim, {
+      toValue: 1,
+      duration: 350, // Premium max duration
+      useNativeDriver: true,
+    }).start();
+  }, [payload, fadeAnim]);
+
+  const overlays = useMemo(() => payload.components.filter(c => c.type === 'FULL_SCREEN_OVERLAY'), [payload.components]);
+  const mainComponents = useMemo(() => payload.components.filter(c => c.type !== 'FULL_SCREEN_OVERLAY'), [payload.components]);
+
+  const bgPattern = activePayloadKey === 'back_to_school' 
+    ? 'https://www.transparenttextures.com/patterns/notebook.png' 
+    : activePayloadKey === 'summer_playhouse' 
+    ? 'https://www.transparenttextures.com/patterns/cubes.png' 
+    : 'https://www.transparenttextures.com/patterns/stardust.png';
+
   return (
-    <ThemeProvider theme={payload.theme}>
-      <CampaignProvider initialCampaign={payload.campaign}>
-        <SafeAreaView style={{ flex: 1, backgroundColor: payload.theme.background }}>
-          {__DEV__ && (
-            <View style={styles.devPanel}>
-              <Text style={styles.devTitle}>DEV PANEL</Text>
-              <View style={styles.devRow}>
-                <TouchableOpacity 
-                  style={[styles.devButton, activePayloadKey === 'back_to_school' && styles.devButtonActive]}
-                  onPress={() => setActivePayloadKey('back_to_school')}
-                >
-                  <Text style={styles.devButtonText}>Back To School</Text>
-                </TouchableOpacity>
-                <TouchableOpacity 
-                  style={[styles.devButton, activePayloadKey === 'summer_playhouse' && styles.devButtonActive]}
-                  onPress={() => setActivePayloadKey('summer_playhouse')}
-                >
-                  <Text style={styles.devButtonText}>Summer Playhouse</Text>
-                </TouchableOpacity>
-                <TouchableOpacity 
-                  style={[styles.devButton, activePayloadKey === 'mystery_gift_carnival' && styles.devButtonActive]}
-                  onPress={() => setActivePayloadKey('mystery_gift_carnival')}
-                >
-                  <Text style={styles.devButtonText}>Mystery Carnival</Text>
-                </TouchableOpacity>
+    <SafeAreaProvider>
+      <ThemeProvider key={`theme-${activePayloadKey}`} theme={payload.theme}>
+        <CampaignProvider key={`campaign-${activePayloadKey}`} initialCampaign={payload.campaign}>
+          <SafeAreaView style={{ flex: 1, backgroundColor: payload.theme.background }} edges={['top']}>
+            <StatusBar barStyle="dark-content" backgroundColor={payload.theme.background} />
+            {__DEV__ && (
+              <View style={styles.devPanel}>
+                <Text style={styles.devTitle}>DEV PANEL</Text>
+                <View style={styles.devRow}>
+                  {['back_to_school', 'summer_playhouse', 'mystery_gift_carnival'].map((key) => {
+                    const isActive = activePayloadKey === key;
+                    const scale = isActive ? 1.05 : 1;
+                    return (
+                      <TouchableOpacity 
+                        key={key}
+                        style={[styles.devButton, isActive && styles.devButtonActive, { transform: [{ scale }] }]}
+                        onPress={() => setActivePayloadKey(key as PayloadKey)}
+                        activeOpacity={0.8}
+                      >
+                        <Text style={[styles.devButtonText, isActive && styles.devButtonTextActive]}>
+                          {key === 'back_to_school' ? 'School' : key === 'summer_playhouse' ? 'Summer' : 'Mystery'}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
               </View>
-            </View>
-          )}
-          
-          <View style={styles.container}>
-            <CartBadge />
-            <SDUIRenderer components={payload.components} />
-          </View>
-        </SafeAreaView>
-      </CampaignProvider>
-    </ThemeProvider>
+            )}
+            
+            <Animated.View style={[styles.container, { opacity: fadeAnim }]}>
+              {/* Atmospheric Background */}
+              <Animated.View style={[StyleSheet.absoluteFill, { opacity: 0.02, transform: [{ translateY: driftAnim }] }]} pointerEvents="none">
+                <Image source={{ uri: bgPattern }} style={{ flex: 1 }} resizeMode="repeat" />
+              </Animated.View>
+
+              <SDUIRenderer components={mainComponents} />
+              <FloatingCart />
+              
+              {overlays.map(c => (
+                <FullScreenOverlay key={c.id} component={c as any} />
+              ))}
+
+              {confettiFire > 0 && (
+                <View style={StyleSheet.absoluteFill} pointerEvents="none">
+                  <ConfettiCannon
+                    key={confettiFire}
+                    count={100}
+                    origin={{ x: width / 2, y: -20 }}
+                    explosionSpeed={300}
+                    fallSpeed={2500}
+                    fadeOut
+                  />
+                </View>
+              )}
+            </Animated.View>
+          </SafeAreaView>
+        </CampaignProvider>
+      </ThemeProvider>
+    </SafeAreaProvider>
   );
 }
 
@@ -131,17 +197,28 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   devButton: {
-    backgroundColor: '#555',
+    backgroundColor: '#F8F9FA',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
   },
   devButtonActive: {
-    backgroundColor: '#4CAF50',
+    backgroundColor: '#000',
+    borderColor: '#000',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    elevation: 3,
   },
   devButtonText: {
-    color: '#fff',
+    color: '#4A5568',
     fontSize: 12,
-    fontWeight: 'bold',
+    fontWeight: '700',
+  },
+  devButtonTextActive: {
+    color: '#fff',
   }
 });
