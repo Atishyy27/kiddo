@@ -1,6 +1,8 @@
 import { SDUIAction, ActionType, ActionPayloadMap } from './types';
 import { useCartStore } from '../store/cartStore';
 
+import { useConfettiStore } from '../store/confettiStore';
+
 type ActionHandlers = {
   [K in ActionType]: (payload?: ActionPayloadMap[K]) => void;
 };
@@ -20,6 +22,7 @@ const actionHandlers: ActionHandlers = {
     if (__DEV__) {
       console.log(`[Dispatcher] Applying coupon: ${payload?.couponCode}`);
     }
+    useConfettiStore.getState().triggerConfetti();
   }
 };
 
