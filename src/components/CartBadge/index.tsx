@@ -1,20 +1,30 @@
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { useCartStore } from '../../store/cartStore';
+import React, { useEffect, useRef } from 'react';
+import { View, Text, StyleSheet, Animated } from 'react-native';
+import { useCartStore, getTotalItems } from '../../store/cartStore';
 
 export const CartBadge: React.FC = React.memo(() => {
-  const totalItems = useCartStore((state) => state.getTotalItems(state));
+  const totalItems = useCartStore(getTotalItems);
+  const scaleAnim = useRef(new Animated.Value(1)).current;
   
   if (__DEV__) {
-    console.count('[Render] CartBadge');
+    console.log('[Render] CartBadge');
   }
+
+  useEffect(() => {
+    if (totalItems > 0) {
+      Animated.sequence([
+        Animated.timing(scaleAnim, { toValue: 1.3, duration: 100, useNativeDriver: true }),
+        Animated.spring(scaleAnim, { toValue: 1, friction: 3, useNativeDriver: true })
+      ]).start();
+    }
+  }, [totalItems, scaleAnim]);
 
   if (totalItems === 0) return null;
 
   return (
-    <View style={styles.container}>
+    <Animated.View style={[styles.container, { transform: [{ scale: scaleAnim }] }]}>
       <Text style={styles.text}>{totalItems}</Text>
-    </View>
+    </Animated.View>
   );
 });
 
@@ -31,6 +41,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 6,
     zIndex: 999,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 3,
     elevation: 5,
   },
   text: {
