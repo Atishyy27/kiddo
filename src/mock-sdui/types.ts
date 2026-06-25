@@ -32,12 +32,29 @@ export interface SDUIBannerHero {
   action?: SDUIAction;
 }
 
+export interface SDUIBannerCarouselItem {
+  id: string;
+  imageUrl: string;
+  title?: string;
+  subtitle?: string;
+  ctaText?: string;
+  action?: SDUIAction;
+}
+
+export interface SDUIBannerCarousel {
+  id: string;
+  type: 'BANNER_CAROUSEL';
+  banners: SDUIBannerCarouselItem[];
+}
+
 export interface SDUIProduct {
   id: string;
   name: string;
   imageUrl: string;
   price: number;
   originalPrice: number;
+  discountText?: string;
+  campaignTag?: string;
   action?: SDUIAction;
 }
 
@@ -45,6 +62,8 @@ export interface SDUIProductGrid2x2 {
   id: string;
   type: 'PRODUCT_GRID_2X2';
   title: string;
+  subtitle?: string;
+  viewAllAction?: SDUIAction;
   products: SDUIProduct[];
 }
 
@@ -60,6 +79,8 @@ export interface SDUIDynamicCollection {
   id: string;
   type: 'DYNAMIC_COLLECTION';
   title: string;
+  subtitle?: string;
+  viewAllAction?: SDUIAction;
   themeTag: string;
   items: SDUIDynamicCollectionItem[];
 }
@@ -72,6 +93,7 @@ export interface SDUIFullScreenOverlay {
 
 export type SDUIComponent =
   | SDUIBannerHero
+  | SDUIBannerCarousel
   | SDUIProductGrid2x2
   | SDUIDynamicCollection
   | SDUIFullScreenOverlay;

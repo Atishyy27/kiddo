@@ -31,12 +31,29 @@ export const SDUIBannerHeroSchema = z.object({
   action: SDUIActionSchema.optional(),
 });
 
+export const SDUIBannerCarouselItemSchema = z.object({
+  id: z.string(),
+  imageUrl: z.string(),
+  title: z.string().optional(),
+  subtitle: z.string().optional(),
+  ctaText: z.string().optional(),
+  action: SDUIActionSchema.optional(),
+});
+
+export const SDUIBannerCarouselSchema = z.object({
+  id: z.string(),
+  type: z.literal('BANNER_CAROUSEL'),
+  banners: z.array(SDUIBannerCarouselItemSchema),
+});
+
 export const SDUIProductSchema = z.object({
   id: z.string(),
   name: z.string(),
   imageUrl: z.string(),
   price: z.number(),
-  originalPrice: z.number(),
+  originalPrice: z.number().optional(),
+  discountText: z.string().optional(),
+  campaignTag: z.string().optional(),
   action: SDUIActionSchema.optional(),
 });
 
@@ -44,6 +61,8 @@ export const SDUIProductGrid2x2Schema = z.object({
   id: z.string(),
   type: z.literal('PRODUCT_GRID_2X2'),
   title: z.string(),
+  subtitle: z.string().optional(),
+  viewAllAction: SDUIActionSchema.optional(),
   products: z.array(SDUIProductSchema),
 });
 
@@ -52,6 +71,9 @@ export const SDUIDynamicCollectionItemSchema = z.object({
   name: z.string(),
   imageUrl: z.string(),
   price: z.number(),
+  originalPrice: z.number().optional(),
+  discountText: z.string().optional(),
+  campaignTag: z.string().optional(),
   action: SDUIActionSchema.optional(),
 });
 
@@ -59,7 +81,9 @@ export const SDUIDynamicCollectionSchema = z.object({
   id: z.string(),
   type: z.literal('DYNAMIC_COLLECTION'),
   title: z.string(),
-  themeTag: z.string(),
+  subtitle: z.string().optional(),
+  viewAllAction: SDUIActionSchema.optional(),
+  themeTag: z.string().optional(),
   items: z.array(SDUIDynamicCollectionItemSchema),
 });
 
@@ -69,12 +93,12 @@ export const SDUIFullScreenOverlaySchema = z.object({
   animation_url: z.string(),
 });
 
-export const SDUIComponentSchema = z.union([
+export const SDUIComponentSchema = z.discriminatedUnion('type', [
   SDUIBannerHeroSchema,
+  SDUIBannerCarouselSchema,
   SDUIProductGrid2x2Schema,
   SDUIDynamicCollectionSchema,
   SDUIFullScreenOverlaySchema,
-  z.object({ type: z.string() }).passthrough(), // Catch-all for unknown components
 ]);
 
 export const SDUIPagePayloadSchema = z.object({
@@ -92,18 +116,20 @@ export const SDUIPagePayloadSchema = z.object({
   campaign: z.object({
     id: z.string(),
     name: z.string(),
-    overlay: z.string().nullable(),
-    animation_url: z.string().nullable(),
+    overlay: z.string().nullable().optional(),
+    animation_url: z.string().nullable().optional(),
   }),
   components: z.any().array().transform((components) => {
     // Graceful error handling for renderer resilience testing
-    return components.filter((comp) => {
+    return components.map((comp) => {
       const result = SDUIComponentSchema.safeParse(comp);
       if (!result.success) {
-        console.warn(`Dropping unknown or invalid component: ${comp?.type}`);
-        return false;
+        if (__DEV__) {
+          console.warn(`[SDUI] Gracefully handled unknown/invalid component: ${comp?.type}`);
+        }
+        return { id: comp?.id || Math.random().toString(), type: 'UNKNOWN_COMPONENT_FALLBACK' };
       }
-      return true;
+      return result.data;
     });
   }),
 });

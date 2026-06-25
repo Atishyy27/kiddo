@@ -8,25 +8,34 @@ export const UnknownComponentFallback: React.FC<{ type: string }> = ({ type }) =
 
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Unknown Component Type: {type}</Text>
+      <Text style={styles.title}>[SDUI]</Text>
+      <Text style={styles.text}>Ignored component:</Text>
+      <Text style={styles.text}>{type}</Text>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    padding: 16,
+    padding: 12,
     marginVertical: 8,
-    backgroundColor: '#FFE5E5',
-    borderColor: '#FF0000',
+    marginHorizontal: 16,
+    backgroundColor: '#FFFBEA', // Light yellow
+    borderColor: '#FFC107',     // Amber warning
     borderWidth: 1,
     borderStyle: 'dashed',
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  text: {
-    color: '#D8000C',
+  title: {
+    color: '#856404', // Dark yellow/brown
     fontWeight: 'bold',
+    fontSize: 12,
+    marginBottom: 4,
+  },
+  text: {
+    color: '#856404',
+    fontSize: 12,
   },
 });

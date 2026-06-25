@@ -16,13 +16,20 @@ export const SDUIFactory: React.FC<FactoryProps> = React.memo(({ component }) =>
     return <UnknownComponentFallback type={component.type} />;
   }
 
-  // Wrap every registered component in an ErrorBoundary to prevent 
-  // one broken block from crashing the entire FlashList feed.
-  return (
+  const start = performance.now();
+
+  const result = (
     <SDUIErrorBoundary fallbackId={component.id}>
       <RegisteredComponent component={component} />
     </SDUIErrorBoundary>
   );
+
+  const end = performance.now();
+  if (__DEV__) {
+    console.log(`Rendered ${component.type} in ${(end - start).toFixed(2)} ms`);
+  }
+
+  return result;
 }, (prevProps, nextProps) => {
   // Performance Optimization:
   // Using identity equality for the component object ensures we don't re-render 
